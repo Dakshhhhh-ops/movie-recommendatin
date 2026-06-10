@@ -2,7 +2,8 @@ import pickle
 import pandas as pd
 import streamlit as st
 import requests
-
+import gdown
+import os
 # Put your NEW valid TMDB API key here
 
 API_KEY = st.secrets["TMDB_API_KEY"]
@@ -71,7 +72,15 @@ st.title("🎬 Movie Recommender System")
 movie_dict = pickle.load(open('movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movie_dict)
 
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+if not os.path.exists("similarity.pkl"):
+    file_id = "15pSGApQ7alrWzGPJ4wz8q4TXibahjlpF"
+    gdown.download(
+        f"https://drive.google.com/uc?id={file_id}",
+        "similarity.pkl",
+        quiet=False
+    )
+
+similarity = pickle.load(open("similarity.pkl", "rb"))
 
 selected_movie = st.selectbox(
     "Type or select a movie from the dropdown",
